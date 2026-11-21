@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python -m src.preparer data/raw/clients.csv data/prepared/clients.csv
+    deps:
+    - path: data/raw/clients.csv
+      hash: md5
+      md5: 3e70f84017525f77a12acd68a8b09d86
+      size: 368233
+    - path: src/pipeline.py
+      hash: md5
+      md5: b8eda9571590af676963fdb2a83b9415
+      size: 582
+    - path: src/preparer.py
+      hash: md5
+      md5: c5cfff99b5a2a88fcb281e0868524e08
+      size: 471
+    - path: src/schema.py
+      hash: md5
+      md5: 16df2136ea06d27d454aa12470b144cb
+      size: 1206
+    outs:
+    - path: data/prepared/clients.csv
+      hash: md5
+      md5: c416e3738ca96bd72c67238b53ad8c9a
+      size: 365215

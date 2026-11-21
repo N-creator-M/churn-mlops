@@ -4,3 +4,5 @@ mlruns/
 mlflow.db
 airflow/
 .pytest_cache/
+data/interim/
+data/processed/
