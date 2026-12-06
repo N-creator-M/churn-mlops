@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 DOSSIER_MODELE = Path(__file__).resolve().parents[1] / "model"
-SEUIL = 0.5
+SEUIL = 0.99
 etat: dict = {}
 
 
