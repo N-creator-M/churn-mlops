@@ -2,7 +2,6 @@
 from datetime import timedelta
 from pathlib import Path
 
-import pandas as pd
 import pendulum
 from airflow.sdk import dag, task
 
@@ -24,6 +23,7 @@ def dataops_preparation():
 
     @task
     def extraire() -> str:
+        import pandas as pd
         INTERIM.mkdir(parents=True, exist_ok=True)
         cible = INTERIM / "clients_brut.csv"
         df = pd.read_csv(BRUT)
@@ -33,6 +33,7 @@ def dataops_preparation():
 
     @task
     def nettoyer_donnees(chemin: str) -> str:
+        import pandas as pd
         from src.pipeline import nettoyer
         df = nettoyer(pd.read_csv(chemin))
         cible = INTERIM / "clients_nettoyes.csv"
@@ -42,6 +43,7 @@ def dataops_preparation():
 
     @task
     def valider_donnees(chemin: str) -> str:
+        import pandas as pd
         from src.schema import schema_clients
         schema_clients.validate(pd.read_csv(chemin), lazy=True)
         print("Contrat de données respecté")
@@ -49,6 +51,7 @@ def dataops_preparation():
 
     @task
     def publier(chemin: str) -> str:
+        import pandas as pd
         PUBLIE.parent.mkdir(parents=True, exist_ok=True)
         pd.read_csv(chemin).to_csv(PUBLIE, index=False)
         print(f"Données publiées : {PUBLIE}")
