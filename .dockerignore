@@ -1,0 +1,8 @@
+.venv/
+.git/
+.dvc/
+data/
+mlruns/
+airflow/
+__pycache__/
+.pytest_cache/
