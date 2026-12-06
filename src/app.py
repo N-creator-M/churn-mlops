@@ -57,3 +57,19 @@ def predict(client: Client) -> Prediction:
         classe=int(proba >= SEUIL),
         version_modele=etat["version"],
     )
+
+
+class Lot(BaseModel):
+    """Lot de clients : entre 1 et 1000 par requête."""
+    clients: list[Client] = Field(min_length=1, max_length=1000)
+
+
+@app.post("/predict_batch", response_model=list[Prediction])
+def predict_batch(lot: Lot) -> list[Prediction]:
+    X = pd.DataFrame([c.model_dump() for c in lot.clients])
+    probas = etat["modele"].predict_proba(X)[:, 1]
+    return [
+        Prediction(probabilite_churn=round(float(p), 4), classe=int(p >= SEUIL),
+                   version_modele=etat["version"])
+        for p in probas
+    ]

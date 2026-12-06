@@ -36,3 +36,17 @@ def test_client_recent_mensuel_5_appels_a_risque(client):
 def test_contrat_inconnu_renvoie_422(client):
     r = client.post("/predict", json={**CLIENT_A_RISQUE, "contrat": "Hebdo"})
     assert r.status_code == 422
+
+
+def test_predict_batch(client):
+    fidele = {**CLIENT_A_RISQUE, "anciennete_mois": 70, "contrat": "Biennal",
+              "nb_appels_service_client": 0, "charges_mensuelles": 80}
+    r = client.post("/predict_batch", json={"clients": [CLIENT_A_RISQUE, fidele]})
+    assert r.status_code == 200
+    classes = [p["classe"] for p in r.json()]
+    assert classes == [1, 0]
+
+
+def test_predict_batch_vide_renvoie_422(client):
+    r = client.post("/predict_batch", json={"clients": []})
+    assert r.status_code == 422
