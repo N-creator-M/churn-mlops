@@ -7,3 +7,5 @@ airflow/
 data/interim/
 data/processed/
 model/
+reports/
+data/lots/
